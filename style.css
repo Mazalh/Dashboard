@@ -1,0 +1,255 @@
+/* 1. ГЛОБАЛЬНІ СТИЛІ ТА ЗМІННІ */
+:root {
+    /* Кольори */
+    --color-bg: #0F1424;
+    --color-card-dark: #1C1F4A;
+    --color-card-user: #5847EA;
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #BDC1FF;
+    --color-text-inactive: #6F76C8;
+    
+    /* Кольори карток */
+    --color-work: #FF8C66;
+    --color-play: #56C2E6;
+    --color-study: #FF5E7D;
+    --color-exercise: #4BCF83;
+    --color-social: #7536D3;
+    --color-self-care: #F1C65B;
+
+    /* Типографія */
+    --font-family: 'Rubik', sans-serif;
+    --fw-light: 300;
+    --fw-normal: 400;
+    --fw-medium: 500;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* 2. МАКЕТ СІТКИ (GRID) */
+.dashboard-container {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1100px;
+
+    /* Desktop (4 колонки) - це наш дефолт */
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* 3. КАРТКА КОРИСТУВАЧА */
+.user-card {
+    grid-row: span 2; /* Картка займає 2 рядки по висоті */
+    background-color: var(--color-card-dark);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.user-card__info {
+    background-color: var(--color-card-user);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.user-card__avatar {
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--color-text-primary);
+    border-radius: 50%;
+    margin-bottom: 2rem;
+}
+
+.user-card__subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.user-card__title {
+    font-size: 2.5rem;
+    font-weight: var(--fw-light);
+    line-height: 1.2;
+}
+
+.user-card__nav {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column; /* Посилання одне під одним */
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.user-card__nav-link {
+    font-size: 1.1rem;
+    color: var(--color-text-inactive);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+/* Стан наведення (hover) - вимога */
+.user-card__nav-link:hover {
+    color: var(--color-text-primary);
+}
+
+.user-card__nav-link.active {
+    color: var(--color-text-primary);
+    font-weight: var(--fw-normal);
+}
+
+/* 4. КАРТКИ АКТИВНОСТЕЙ */
+.activity-card {
+    border-radius: 15px;
+    /* Трюк для кольорової плашки: вона є фоном, а контент зсунутий */
+    background-repeat: no-repeat;
+    background-position: top right;
+    padding-top: 45px; /* Висота кольорової плашки */
+    overflow: hidden;
+    position: relative;
+}
+
+/* Кольорові плашки */
+.activity-card--work { background-color: var(--color-work); }
+.activity-card--play { background-color: var(--color-play); }
+.activity-card--study { background-color: var(--color-study); }
+.activity-card--exercise { background-color: var(--color-exercise); }
+.activity-card--social { background-color: var(--color-social); }
+.activity-card--self-care { background-color: var(--color-self-care); }
+
+
+.activity-card__content {
+    background-color: var(--color-card-dark);
+    padding: 1.75rem;
+    border-radius: 15px;
+    position: relative;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Стан наведення (hover) - вимога */
+.activity-card__content:hover {
+    background-color: #34397B; /* Трохи світліший */
+}
+
+.activity-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.activity-card__title {
+    font-size: 1.1rem;
+    font-weight: var(--fw-medium);
+}
+
+.activity-card__menu {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.activity-card__menu:hover {
+    color: var(--color-text-primary);
+}
+
+.activity-card__time {
+    font-size: 3.5rem;
+    font-weight: var(--fw-light);
+    margin-bottom: 0.5rem;
+}
+
+.activity-card__previous {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+/* 5. АДАПТИВНІСТЬ (MEDIA QUERIES) */
+
+/* Tablet (Планшет): 2 колонки */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Картка користувача тепер займає всю ширину (2 колонки) */
+    .user-card {
+        grid-column: 1 / -1; /* Від 1-ї до останньої лінії */
+        grid-row: auto; /* Скидаємо span 2 */
+    }
+
+    /* Робимо картку користувача горизонтальною */
+    .user-card__info {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .user-card__avatar {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 0;
+    }
+
+    .user-card__title {
+        font-size: 2rem;
+    }
+
+    .user-card__nav {
+        flex-direction: row; /* Посилання в ряд */
+        justify-content: space-around;
+    }
+
+    .activity-card__body {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .activity-card__time {
+        font-size: 2.5rem;
+        margin-bottom: 0;
+    }
+
+    .activity-card__header {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Mobile (Мобільний): 1 колонка */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+
+    .dashboard-container {
+        grid-template-columns: 1fr; /* Все в одну колонку */
+    }
+    
+    .user-card__info {
+        /* Вже flex з планшетної версії, виглядає добре */
+    }
+
+    .user-card__nav {
+        justify-content: space-between;
+        padding: 1.5rem;
+    }
+
+    .user-card__nav-link {
+        font-size: 1.1rem;
+    }
+}

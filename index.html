@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="dashboard-container">
+        <div class="user-card">
+            <div class="user-card__info">
+                <img src="assets/images/avatar_male.png" alt="User Avatar" class="user-card__avatar">
+                <div>
+                    <span class="user-card__subtitle">Report for</span>
+                    <h1 class="user-card__title">Name Surname</h1>
+                </div>
+            </div>
+            <nav class="user-card__nav">
+                <a href="#" class="user-card__nav-link" data-timeframe="daily">Daily</a>
+                <a href="#" class="user-card__nav-link active" data-timeframe="weekly">Weekly</a>
+                </nav>
+        </div>
+
+        <div class="activity-card activity-card--work" data-activity="Work">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Work</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card activity-card--play" data-activity="Play">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Play</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card activity-card--study" data-activity="Study">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Study</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card activity-card--exercise" data-activity="Exercise">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Exercise</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card activity-card--social" data-activity="Social">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Social</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-card activity-card--self-care" data-activity="Self Care">
+            <div class="activity-card__content">
+                <div class="activity-card__header">
+                    <h2 class="activity-card__title">Self Care</h2>
+                    <button class="activity-card__menu" aria-label="Menu">...</button>
+                </div>
+                <div class="activity-card__body">
+                    <p class="activity-card__time">0hrs</p>
+                    <p class="activity-card__previous">Last Week - 0hrs</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
